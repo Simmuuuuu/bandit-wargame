@@ -1,31 +1,37 @@
 # Linux Commands & Concepts
 
-A collection of Linux commands, options, and concepts learned while working through OverTheWire Bandit.
+A growing reference of Linux commands, networking utilities, security concepts, and practical techniques learned through OverTheWire Bandit.
 
-## 1. Navigation & Directory Listing
-
-| Command | Description |
-|---|---|
-| `pwd` | Displays the current working directory |
-| `ls` | Lists directory contents |
-| `ls -a` | Shows hidden files |
-| `ls -l` | Displays detailed file information |
-| `ls -la` | Shows all files, including hidden ones, in detailed format |
-| `cd directory` | Changes the current directory |
-| `cd ..` | Moves to the parent directory |
-
-## 2. Reading & Handling Files
+## 1. Navigation and Directory Listing
 
 | Command | Description |
 |---|---|
-| `cat file` | Displays file contents |
-| `file filename` | Identifies the type of a file |
-| `strings file` | Extracts printable strings from a file |
-| `base64 -d file` | Decodes Base64-encoded content |
+| `pwd` | Display the current working directory |
+| `ls` | List directory contents |
+| `ls -a` | Include hidden files |
+| `ls -l` | Display detailed file information |
+| `ls -la` | Display all files with detailed information |
+| `cd directory` | Change the working directory |
+| `cd ..` | Move to the parent directory |
+| `cd ~` | Navigate to the home directory |
+| `realpath file` | Display the absolute path of a file |
 
-### Special Filename Handling
+## 2. File Management
 
-Filenames containing spaces or special characters need careful handling.
+| Command | Description |
+|---|---|
+| `cat file` | Display file contents |
+| `touch file` | Create an empty file or update timestamps |
+| `mkdir directory` | Create a directory |
+| `mktemp -d` | Create a uniquely named temporary directory |
+| `cp source destination` | Copy a file |
+| `mv source destination` | Move or rename a file |
+| `rm file` | Remove a file |
+| `file filename` | Identify a file's format |
+| `strings file` | Extract printable strings |
+| `nano file` | Edit a file using Nano |
+
+### Special Filenames
 
 ```bash
 cat "file name"
@@ -33,28 +39,28 @@ cat file\ name
 cat ./-
 ```
 
-- Quotes treat the enclosed text as a single argument.
+- Quotes group characters into a single argument.
 - Backslashes escape special characters.
-- `./` specifies a file in the current directory, preventing names such as `-` from being interpreted as command options.
+- `./` explicitly references the current directory.
+- Filenames in Linux are case-sensitive.
 
 ## 3. Searching Files
 
-### `find`
+### find
 
-Searches for files and directories.
+Search recursively for files and directories.
 
 ```bash
 find /path -type f
 ```
 
-Useful options:
-
 | Option | Description |
 |---|---|
 | `-type f` | Regular files |
 | `-type d` | Directories |
-| `-name "filename"` | Search by filename |
-| `-size 1033c` | Match an exact size of 1033 bytes |
+| `-name "filename"` | Match filename |
+| `-iname "filename"` | Case-insensitive filename matching |
+| `-size 1033c` | Match an exact size in bytes |
 | `-user username` | Match file owner |
 | `-group groupname` | Match group ownership |
 | `-executable` | Match executable files |
@@ -63,77 +69,90 @@ Useful options:
 Example:
 
 ```bash
-find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null
+find / -type f -user username -size 33c 2>/dev/null
 ```
 
-### Handling Permission Errors
+### Suppressing Errors
 
 ```bash
 2>/dev/null
 ```
 
-Redirects standard error (`stderr`) to `/dev/null`, suppressing error messages such as `Permission denied`.
+Redirects standard error to `/dev/null`, discarding error messages such as permission-denied errors.
 
-## 4. Searching Text
-
-### `grep`
-
-Searches for matching text or patterns.
-
-```bash
-grep "keyword" file.txt
-```
-
-Example:
-
-```bash
-strings data.txt | grep "=="
-```
-
-## 5. Sorting & Filtering
+## 4. Text Processing
 
 | Command | Description |
 |---|---|
-| `sort file` | Sorts lines alphabetically |
-| `uniq file` | Removes adjacent duplicate lines |
-| `uniq -u` | Displays lines that occur only once |
+| `grep "pattern" file` | Search for matching text |
+| `grep -i "pattern" file` | Case-insensitive search |
+| `grep -n "pattern" file` | Include matching line numbers |
+| `sort file` | Sort lines |
+| `uniq file` | Remove adjacent duplicate lines |
+| `uniq -u` | Display lines occurring only once |
+| `strings file` | Extract printable strings |
+| `tr` | Translate or delete characters |
+| `diff file1 file2` | Compare two files line by line |
 
-Example:
+### Finding Unique Lines
 
 ```bash
 sort data.txt | uniq -u
 ```
 
-**Important:** `uniq` only detects adjacent duplicates, which is why `sort` is commonly used before it.
+`uniq` only identifies adjacent duplicates, which is why sorting is commonly performed first.
 
-## 6. Pipes & Redirection
-
-### Pipes (`|`)
-
-Passes the output of one command as input to another.
+### Searching Binary Data
 
 ```bash
-command1 | command2
+strings data.bin | grep "keyword"
 ```
 
-Example:
+### Comparing Files
 
 ```bash
-strings data.txt | grep "keyword"
+diff old.txt new.txt
 ```
 
-### Output Redirection
+In the default output format:
+
+- `<` indicates content from the first file.
+- `>` indicates content from the second file.
+
+Useful for identifying changes in configuration files, source code, and security investigations.
+
+## 5. Pipes and Redirection
+
+### Standard Streams
+
+| Stream | File Descriptor | Purpose |
+|---|---|---|
+| stdin | 0 | Standard input |
+| stdout | 1 | Standard output |
+| stderr | 2 | Standard error |
+
+### Redirection Operators
 
 | Operator | Description |
 |---|---|
-| `>` | Writes output to a file, overwriting existing content |
-| `>>` | Appends output to a file |
-| `2>` | Redirects standard error |
-| `2>/dev/null` | Discards standard error |
+| `>` | Write output, overwriting existing content |
+| `>>` | Append output to a file |
+| `<` | Read input from a file |
+| `2>` | Redirect standard error |
+| `2>/dev/null` | Discard standard error |
+| `\|` | Pass output from one command to another |
+
+Examples:
+
+```bash
+echo "Hello" > file.txt
+echo "World" >> file.txt
+sort data.txt | uniq -u
+```
 
 ### Here Documents
 
-Useful for writing multiline content into files.
+Write multiline content directly into a file:
 
 ```bash
 cat > notes.md <<'EOF'
@@ -143,36 +162,588 @@ Learning Linux commands.
 EOF
 ```
 
-The closing `EOF` marks the end of the input.
+Quoting the delimiter prevents shell variable and command expansion within the supplied content.
 
-## 7. Encoding
+## 6. Encoding and Decoding
+
+Encoding changes the representation of data. It does not provide confidentiality.
 
 ### Base64
 
-Base64 is an encoding format, not encryption.
+Encode:
 
 ```bash
 base64 file.txt
 ```
 
-Encodes file contents.
+Decode:
 
 ```bash
 base64 -d file.txt
 ```
 
-Decodes Base64 content.
+### ROT13
 
-## 8. Important Concepts
+ROT13 replaces each alphabetical character with the character thirteen positions ahead.
 
-- **Hidden files:** Linux files beginning with `.` are hidden by default.
-- **File ownership:** Every file has an owner and an associated group.
-- **File permissions:** Control who can read, write, or execute a file.
-- **Wildcards:** `*` matches multiple characters and can represent multiple filenames.
-- **Standard streams:** `stdin` (0), `stdout` (1), and `stderr` (2).
-- **Absolute paths:** Begin from the root directory `/`.
-- **Relative paths:** Are interpreted from the current working directory.
+```bash
+tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt
+```
+
+Applying ROT13 twice restores the original text.
+
+### Hexadecimal Dumps
+
+Create a hexadecimal dump:
+
+```bash
+xxd file.bin
+```
+
+Reverse a hexadecimal dump:
+
+```bash
+xxd -r dump.txt > restored.bin
+```
+
+Plain hexadecimal representation:
+
+```bash
+xxd -p file.bin
+```
+
+Reverse plain hexadecimal:
+
+```bash
+xxd -r -p dump.txt
+```
+
+## 7. Compression and Archiving
+
+### Fundamental Differences
+
+| Concept | Purpose |
+|---|---|
+| Compression | Reduce data size |
+| Archiving | Combine multiple files into one |
+| Encoding | Change data representation |
+| Encryption | Protect data confidentiality |
+
+### Gzip
+
+```bash
+gzip file.txt
+gzip -d file.txt.gz
+```
+
+Decompress a file with an unusual suffix:
+
+```bash
+gzip -d -S .txt compressed.txt
+```
+
+Decompress to standard output:
+
+```bash
+gzip -dc compressed.gz > output
+```
+
+The `-S` option specifies a custom suffix. Gzip may refuse to decompress files with unrecognized suffixes.
+
+### Bzip2
+
+```bash
+bzip2 file.txt
+bzip2 -d file.txt.bz2
+```
+
+### XZ
+
+```bash
+xz file.txt
+xz -d file.txt.xz
+```
+
+### TAR Archives
+
+Create an archive:
+
+```bash
+tar -cf archive.tar directory/
+```
+
+Extract an archive:
+
+```bash
+tar -xf archive.tar
+```
+
+List archive contents:
+
+```bash
+tar -tf archive.tar
+```
+
+| Option | Description |
+|---|---|
+| `-c` | Create archive |
+| `-x` | Extract archive |
+| `-t` | List archive contents |
+| `-f` | Specify archive filename |
+| `-v` | Verbose output |
+| `-z` | Use Gzip compression |
+| `-j` | Use Bzip2 compression |
+| `-J` | Use XZ compression |
+
+### Identifying Unknown Files
+
+```bash
+file unknown.bin
+```
+
+File extensions do not necessarily represent the actual file format.
+
+When dealing with nested compressed files, identify the format after each extraction and select the appropriate utility.
+
+## 8. Linux Permissions
+
+Linux permissions are divided into three categories:
+
+- User or owner (`u`)
+- Group (`g`)
+- Others (`o`)
+
+### Permission Values
+
+| Permission | Symbol | Numeric Value |
+|---|---|---|
+| Read | r | 4 |
+| Write | w | 2 |
+| Execute | x | 1 |
+
+### chmod
+
+```bash
+chmod 600 private.key
+chmod 644 document.txt
+chmod 755 script.sh
+chmod +x script.sh
+chmod o= private.key
+chmod go-rwx private.key
+```
+
+| Mode | Owner | Group | Others |
+|---|---|---|---|
+| 600 | rw- | --- | --- |
+| 644 | rw- | r-- | r-- |
+| 700 | rwx | --- | --- |
+| 755 | rwx | r-x | r-x |
+
+`chmod o=` removes permissions from others but does not modify group permissions.
+
+For SSH private keys, `chmod 600` is generally appropriate.
+
+## 9. SSH
+
+SSH (Secure Shell) provides encrypted remote access and command execution.
+
+### Remote Login
+
+```bash
+ssh username@hostname
+```
+
+Specify a custom port:
+
+```bash
+ssh -p 2222 username@hostname
+```
+
+### Private-Key Authentication
+
+```bash
+chmod 600 private.key
+ssh -i private.key username@hostname
+```
+
+| Option | Description |
+|---|---|
+| `-p` | Specify port |
+| `-i` | Specify private identity file |
+| `-v` | Display debugging information |
+| `-t` | Request terminal allocation |
+| `-T` | Disable terminal allocation |
+
+### Remote Command Execution
+
+```bash
+ssh username@hostname 'ls -la'
+```
+
+```bash
+ssh username@hostname 'cat file.txt'
+```
+
+SSH can execute commands remotely without opening an interactive terminal session.
+
+### Shell Initialization
+
+- `.bashrc` contains Bash configuration commonly used by interactive non-login shells.
+- Each Linux user normally has an independent home directory and shell configuration.
+- Interactive shells accept commands directly from users.
+- Non-interactive shells execute commands or scripts without an interactive prompt.
+- Bash may also read `.bashrc` in certain non-interactive remote SSH sessions.
+
+## 10. SCP
+
+SCP provides secure file transfers over SSH.
+
+### Download a Remote File
+
+```bash
+scp username@hostname:/remote/file ~/destination/
+```
+
+### Upload a Local File
+
+```bash
+scp local.txt username@hostname:/remote/directory/
+```
+
+### Specify a Custom Port
+
+```bash
+scp -P 2222 username@hostname:/remote/file .
+```
+
+### Copy a Directory
+
+```bash
+scp -r directory/ username@hostname:/remote/path/
+```
+
+**Important:** SSH uses lowercase `-p` for port selection, whereas SCP uses uppercase `-P`.
+
+## 11. Netcat
+
+Netcat (`nc`) is a utility for establishing network connections and exchanging data.
+
+### Establish a TCP Connection
+
+```bash
+nc localhost 8080
+```
+
+### Check Whether a Port Accepts Connections
+
+```bash
+nc -zv localhost 8080
+```
+
+| Option | Description |
+|---|---|
+| `-v` | Verbose output |
+| `-z` | Scan without sending application data |
+| `-u` | Use UDP |
+| `-l` | Listen for incoming connections |
+
+Option behavior can vary between Netcat implementations.
+
+## 12. Telnet
+
+Telnet can establish connections to TCP services.
+
+```bash
+telnet localhost 8080
+```
+
+Telnet does not provide encryption and should not be used for transmitting sensitive information over untrusted networks.
+
+Netcat and Telnet can both interact with plain TCP services.
+
+## 13. OpenSSL
+
+OpenSSL is a toolkit for cryptography and encrypted network communication.
+
+### Basic Commands
+
+```bash
+openssl version
+openssl help
+```
+
+### Establish a TLS Connection
+
+```bash
+openssl s_client -connect localhost:8443
+```
+
+Suppress most connection diagnostics:
+
+```bash
+openssl s_client -connect localhost:8443 -quiet
+```
+
+| Option | Description |
+|---|---|
+| `s_client` | TLS client utility |
+| `-connect` | Specify destination host and port |
+| `-quiet` | Suppress most diagnostics and disable interactive commands |
+| `-showcerts` | Display certificates sent by the server |
+| `-servername` | Specify the SNI hostname |
+
+### Identifying TLS Support
+
+A successful TLS handshake typically displays:
+
+- Negotiated TLS version
+- Negotiated cipher suite
+- Certificate information, when applicable
+
+Common failure indicators include:
+
+- Wrong version number
+- No negotiated cipher
+- Unexpected connection termination
+
+A successful TCP connection alone does not confirm TLS support.
+
+### Interactive Command Handling
+
+OpenSSL may interpret certain input characters as interactive commands.
+
+For example, an uppercase `K` can trigger a TLS KeyUpdate operation instead of transmitting the intended application data.
+
+The `-quiet` option disables this interactive command handling.
+
+### Hashing
+
+```bash
+openssl dgst -sha256 file.txt
+openssl dgst -sha512 file.txt
+```
+
+Hashing produces a one-way digest and is not encryption.
+
+### Random Data Generation
+
+```bash
+openssl rand -hex 16
+openssl rand -base64 32
+```
+
+### Certificate Inspection
+
+```bash
+openssl x509 -in certificate.pem -text -noout
+```
+
+## 14. Nmap
+
+Nmap is a network discovery and security auditing utility.
+
+### Scan a Host
+
+```bash
+nmap localhost
+```
+
+### Scan Specific Ports
+
+```bash
+nmap -p 22,80,443 localhost
+```
+
+### Scan a Port Range
+
+```bash
+nmap -p 8000-8100 localhost
+```
+
+### Scan All TCP Ports
+
+```bash
+nmap -p- localhost
+```
+
+### Display Open Ports
+
+```bash
+nmap --open -p 8000-8100 localhost
+```
+
+### Service Version Detection
+
+```bash
+nmap -sV -p 8000-8100 localhost
+```
+
+### Useful Options
+
+| Option | Description |
+|---|---|
+| `-p` | Specify ports or port ranges |
+| `-p-` | Scan all 65535 nonzero ports |
+| `-sT` | TCP connect scan |
+| `-sS` | TCP SYN scan |
+| `-sU` | UDP scan |
+| `-sV` | Service and version detection |
+| `--open` | Display open or potentially open ports |
+| `-v` | Verbose output |
+
+### Port States
+
+| State | Meaning |
+|---|---|
+| Open | A service is accepting connections |
+| Closed | No service is listening |
+| Filtered | Packet filtering prevents reliable determination |
+| Open/filtered | Cannot distinguish between open and filtered |
+
+An open port is not a free port. It indicates that a network service is available.
+
+Only scan systems for which authorization has been granted.
+
+## 15. Socket Inspection
+
+The `ss` utility displays network socket information.
+
+```bash
+ss -ltn
+```
+
+| Option | Description |
+|---|---|
+| `-l` | Listening sockets |
+| `-t` | TCP sockets |
+| `-u` | UDP sockets |
+| `-n` | Numerical addresses and ports |
+| `-p` | Associated process information, when permitted |
+
+## 16. SSH Private Keys
+
+Private keys authenticate users by proving possession of the corresponding private cryptographic material.
+
+Common private-key formats include:
+
+- OpenSSH private key format
+- PEM-encoded private key formats
+
+An OpenSSH private key has the following structure:
+
+```text
+-----BEGIN OPENSSH PRIVATE KEY-----
+[PRIVATE KEY CONTENTS]
+-----END OPENSSH PRIVATE KEY-----
+```
+
+When saving a key manually:
+
+- Preserve the complete header and footer.
+- Preserve line breaks.
+- Include a trailing newline.
+- Restrict file permissions.
+- Never commit private keys to public repositories.
+
+```bash
+chmod 600 private.key
+```
+
+## 17. SUID and Privilege Escalation
+
+### User Identity
+
+| Command | Description |
+|---|---|
+| `whoami` | Display effective username |
+| `id` | Display user and group identity information |
+| `id -u` | Display effective user ID |
+| `id -ru` | Display real user ID |
+| `groups` | Display group memberships |
+
+### Real and Effective User IDs
+
+- Real UID identifies the user who initiated the process.
+- Effective UID determines the privileges used for many permission checks.
+
+### SUID
+
+SUID stands for Set User ID.
+
+When an eligible SUID executable runs, its effective user ID normally becomes the user ID of the executable's owner.
+
+Example permissions:
+
+```text
+-rwsr-xr-x
+```
+
+The `s` in the owner's execute position indicates SUID with execute permission enabled.
+
+### Special Permission Values
+
+| Value | Special Permission |
+|---|---|
+| 4000 | SUID |
+| 2000 | SGID |
+| 1000 | Sticky bit |
+
+SUID is useful for programs requiring controlled access to elevated privileges. Improperly configured SUID executables may introduce privilege escalation vulnerabilities.
+
+## 18. Important Linux Concepts
+
+### Filesystem
+
+- Hidden files begin with a dot.
+- Absolute paths begin from `/`.
+- Relative paths are interpreted from the current working directory.
+- `/tmp` provides temporary storage.
+- `/dev/null` discards data written to it.
+- `~` represents the home directory.
+- `.` represents the current directory.
+- `..` represents the parent directory.
+
+### Networking
+
+- `localhost` refers to the local machine.
+- `127.0.0.1` is the IPv4 loopback address.
+- `::1` is the IPv6 loopback address.
+- Ports identify network communication endpoints.
+- TCP provides reliable, connection-oriented communication.
+- TLS provides encrypted communication over a transport connection.
+- Port scanning discovers accessible network services.
+- Service enumeration identifies the services and protocols behind open ports.
+
+### Security
+
+- Encoding is not encryption.
+- Hashing is not encryption.
+- File permissions control access to resources.
+- Private keys must be protected from unauthorized access.
+- Authentication verifies identity.
+- Authorization determines permitted actions.
+- Privilege escalation involves gaining privileges beyond those initially available.
+
+## 19. Getting Help
+
+```bash
+man command
+command --help
+apropos keyword
+```
+
+Examples:
+
+```bash
+man find
+man tar
+man ssh
+man nmap
+man openssl-s_client
+```
+
+Reading documentation, experimenting with commands, and investigating errors are essential parts of independent technical learning.
 
 ---
 
-*This reference will grow as I progress through Bandit and explore more Linux commands.*
+*Updated through Bandit Level 19 → 20. This reference will continue to grow alongside my Linux and cybersecurity journey.*

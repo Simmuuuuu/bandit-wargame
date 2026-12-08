@@ -10,8 +10,8 @@ Bandit is a beginner-friendly wargame designed to teach Linux fundamentals and c
 
 ## Current Progress
 
-- **Challenges completed:** 16
-- **Current level:** Bandit 16
+- **Challenges completed:** 20
+- **Current level:** Bandit 20
 - **Status:** In Progress
 
 ## Repository Structure
@@ -23,7 +23,7 @@ bandit-wargame/
 │   ├── level-00.md
 │   ├── level-01.md
 │   ├── ...
-│   └── level-15.md
+│   └── level-19.md
 └── notes/
     └── linux-commands.md
 ```
@@ -48,6 +48,10 @@ bandit-wargame/
 | [13 → 14](levels/level-13.md) | SSH private-key authentication | Completed |
 | [14 → 15](levels/level-14.md) | TCP communication using Netcat and Telnet | Completed |
 | [15 → 16](levels/level-15.md) | Encrypted communication using OpenSSL | Completed |
+| [16 → 17](levels/level-16.md) | Port scanning and TLS service enumeration | Completed |
+| [17 → 18](levels/level-17.md) | File comparison using diff | Completed |
+| [18 → 19](levels/level-18.md) | Remote command execution through SSH | Completed |
+| [19 → 20](levels/level-19.md) | SUID-based privilege escalation | Completed |
 
 ## Skills Acquired
 
@@ -57,6 +61,9 @@ bandit-wargame/
 - File identification and manipulation
 - Searching and filtering data
 - Pipes and output redirection
+- File comparison
+- Shell initialization and configuration
+- Interactive and non-interactive shells
 
 ### Data Manipulation
 - Base64 encoding and decoding
@@ -65,13 +72,22 @@ bandit-wargame/
 - File compression and decompression
 - Archive extraction
 
-### Networking and Security
+### Networking
 - SSH remote access
 - Secure file transfers using SCP
+- TCP communication using Netcat and Telnet
+- Port scanning using Nmap
+- Network service enumeration
+- Remote command execution
+
+### Cryptography and Security
 - SSH private-key authentication
-- TCP connections using Netcat and Telnet
 - SSL/TLS communication using OpenSSL
-- Secure handling of private keys and credentials
+- TLS service identification
+- Secure credential handling
+- SUID permissions
+- Real and effective user IDs
+- Linux privilege escalation fundamentals
 
 ## Personal Notes
 
@@ -88,13 +104,19 @@ Each level write-up includes:
 - Concepts learned
 - Key takeaway
 
+The focus is on understanding the underlying concepts, experimenting with commands, troubleshooting errors, and developing independent problem-solving skills.
+
 Actual passwords, private keys, and sensitive credentials are intentionally excluded from this repository.
+
+All security experiments are conducted within the authorized OverTheWire wargame environment.
 
 ## Resources
 
 - [OverTheWire Bandit](https://overthewire.org/wargames/bandit/)
 - [Linux Manual Pages](https://man7.org/linux/man-pages/)
 - [OpenSSL Documentation](https://docs.openssl.org/)
+- [Nmap Documentation](https://nmap.org/book/man.html)
+- [GNU Coreutils Documentation](https://www.gnu.org/software/coreutils/manual/)
 
 ---
 
