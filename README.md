@@ -2,11 +2,17 @@
 
 A personal documentation repository for my journey through the **[OverTheWire Bandit](https://overthewire.org/wargames/bandit/)** wargame.
 
-The goal is to learn Linux fundamentals, command-line utilities, file handling, permissions, SSH, and basic security concepts through hands-on challenges.
+The goal is to develop practical skills in Linux, networking, cryptography, and cybersecurity through hands-on challenges.
 
 ## About Bandit
 
-Bandit is a beginner-friendly wargame designed to teach the basics of Linux and command-line usage. Each level presents a challenge that requires finding a password to access the next level.
+Bandit is a beginner-friendly wargame designed to teach Linux fundamentals and command-line problem-solving. Each level presents a challenge that requires finding credentials to access the next level.
+
+## Current Progress
+
+- **Challenges completed:** 16
+- **Current level:** Bandit 16
+- **Status:** In Progress
 
 ## Repository Structure
 
@@ -16,50 +22,80 @@ bandit-wargame/
 ├── levels/
 │   ├── level-00.md
 │   ├── level-01.md
-│   ├── level-02.md
-│   └── ...
+│   ├── ...
+│   └── level-15.md
 └── notes/
     └── linux-commands.md
 ```
 
-## Progress
+## Level Write-ups
 
 | Level | Challenge | Status |
 |---|---|---|
-| 0 → 1 | Connecting through SSH | Documented |
-| 1 → 2 | Reading a file named `-` | Documented |
-| 2 → 3 | Filenames containing spaces | Documented |
-| 3 → 4 | Hidden files | Documented |
-| 4 → 5 | Identifying human-readable files | Documented |
-| 5 → 6 | Finding files by attributes | Documented |
-| 6 → 7 | Finding files by ownership and size | Documented |
-| 7 → 8 | Searching text with `grep` | Documented |
-| 8 → 9 | Finding unique lines | Documented |
-| 9 → 10 | Extracting readable strings | Documented |
-| 10 → 11 | Base64 decoding | Documented |
+| [0 → 1](levels/level-00.md) | SSH and basic file reading | Completed |
+| [1 → 2](levels/level-01.md) | Reading a file named `-` | Completed |
+| [2 → 3](levels/level-02.md) | Filenames containing spaces | Completed |
+| [3 → 4](levels/level-03.md) | Hidden files | Completed |
+| [4 → 5](levels/level-04.md) | Identifying human-readable files | Completed |
+| [5 → 6](levels/level-05.md) | Finding files by attributes | Completed |
+| [6 → 7](levels/level-06.md) | Finding files by ownership and size | Completed |
+| [7 → 8](levels/level-07.md) | Searching text with grep | Completed |
+| [8 → 9](levels/level-08.md) | Finding unique lines | Completed |
+| [9 → 10](levels/level-09.md) | Extracting readable strings | Completed |
+| [10 → 11](levels/level-10.md) | Base64 decoding | Completed |
+| [11 → 12](levels/level-11.md) | ROT13 decoding | Completed |
+| [12 → 13](levels/level-12.md) | Hex dumps, compression and archiving | Completed |
+| [13 → 14](levels/level-13.md) | SSH private-key authentication | Completed |
+| [14 → 15](levels/level-14.md) | TCP communication using Netcat and Telnet | Completed |
+| [15 → 16](levels/level-15.md) | Encrypted communication using OpenSSL | Completed |
 
-## What I'm Learning
+## Skills Acquired
 
-- Linux filesystem navigation
+### Linux Fundamentals
+- Filesystem navigation
 - File permissions and ownership
-- SSH and remote access
-- Searching and filtering text
-- Pipes and command chaining
 - File identification and manipulation
-- Encoding and decoding
-- Practical command-line problem solving
+- Searching and filtering data
+- Pipes and output redirection
 
-## Notes
+### Data Manipulation
+- Base64 encoding and decoding
+- ROT13 substitution
+- Hexadecimal dump reconstruction
+- File compression and decompression
+- Archive extraction
 
-- Each level has its own Markdown write-up under `levels/`.
-- Commands and concepts are documented for future reference.
-- Actual passwords and credentials are intentionally excluded.
+### Networking and Security
+- SSH remote access
+- Secure file transfers using SCP
+- SSH private-key authentication
+- TCP connections using Netcat and Telnet
+- SSL/TLS communication using OpenSSL
+- Secure handling of private keys and credentials
+
+## Personal Notes
+
+A growing reference of commands, utilities, and technical concepts encountered throughout the challenges.
+
+- [Linux Commands & Concepts](notes/linux-commands.md)
+
+## Documentation Approach
+
+Each level write-up includes:
+
+- Challenge objective
+- Solution and relevant commands
+- Concepts learned
+- Key takeaway
+
+Actual passwords, private keys, and sensitive credentials are intentionally excluded from this repository.
 
 ## Resources
 
 - [OverTheWire Bandit](https://overthewire.org/wargames/bandit/)
 - [Linux Manual Pages](https://man7.org/linux/man-pages/)
+- [OpenSSL Documentation](https://docs.openssl.org/)
 
 ---
 
-
+*Learning Linux and cybersecurity, one level at a time.*
