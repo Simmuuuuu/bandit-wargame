@@ -58,6 +58,7 @@ find /path -type f
 |---|---|
 | `-type f` | Regular files |
 | `-type d` | Directories |
+| `-type l` | Symbolic links |
 | `-name "filename"` | Match filename |
 | `-iname "filename"` | Case-insensitive filename matching |
 | `-size 1033c` | Match an exact size in bytes |
@@ -65,6 +66,14 @@ find /path -type f
 | `-group groupname` | Match group ownership |
 | `-executable` | Match executable files |
 | `! -executable` | Exclude executable files |
+| `-amin +60` | Access age exceeds 60 whole minutes |
+| `-mmin +60` | Modification age exceeds 60 whole minutes |
+| `-cmin +60` | Status-change age exceeds 60 whole minutes |
+| `-atime` | Access age in 24-hour periods |
+| `-mtime` | Modification age in 24-hour periods |
+| `-ctime` | Inode status-change age in 24-hour periods |
+| `-empty` | Match empty files or directories |
+| `-delete` | Delete matching entries |
 
 Example:
 
@@ -80,6 +89,42 @@ find / -type f -user username -size 33c 2>/dev/null
 
 Redirects standard error to `/dev/null`, discarding error messages such as permission-denied errors.
 
+### File Timestamps
+
+| Timestamp | Description |
+|---|---|
+| atime | Last file access time |
+| mtime | Last content modification time |
+| ctime | Last inode status-change time |
+
+The ctime timestamp does not represent file creation time.
+
+Access timestamps may not be updated after every access, depending on filesystem mount options.
+
+### Finding Old Files
+
+```bash
+find /tmp -type f -amin +60
+```
+
+Find regular files whose access age exceeds 60 whole minutes.
+
+### Finding Empty Directories
+
+```bash
+find /tmp -type d -empty
+```
+
+### Deleting Matching Entries
+
+The `-delete` option removes matching filesystem entries.
+
+```bash
+find ./test-directory -type f -name "*.tmp" -delete
+```
+
+Always inspect the matching results before adding `-delete` to a command.
+
 ## 4. Text Processing
 
 | Command | Description |
@@ -93,6 +138,7 @@ Redirects standard error to `/dev/null`, discarding error messages such as permi
 | `strings file` | Extract printable strings |
 | `tr` | Translate or delete characters |
 | `diff file1 file2` | Compare two files line by line |
+| `cut` | Extract selected portions of text |
 
 ### Finding Unique Lines
 
@@ -121,6 +167,61 @@ In the default output format:
 
 Useful for identifying changes in configuration files, source code, and security investigations.
 
+### Extracting Text with cut
+
+The `cut` command extracts selected fields, characters, or bytes from input.
+
+| Option | Description |
+|---|---|
+| `-d` | Specify a delimiter |
+| `-f` | Select fields |
+| `-c` | Select character positions |
+| `-b` | Select byte positions |
+
+Extract the first field:
+
+```bash
+echo "alice:1000:linux" | cut -d ':' -f 1
+```
+
+Output:
+
+```text
+alice
+```
+
+Extract multiple fields:
+
+```bash
+echo "alice:1000:linux" | cut -d ':' -f 1,3
+```
+
+Output:
+
+```text
+alice:linux
+```
+
+Extract the first five characters:
+
+```bash
+echo "hello world" | cut -c 1-5
+```
+
+Output:
+
+```text
+hello
+```
+
+Extract only an MD5 checksum:
+
+```bash
+echo hello | md5sum | cut -d ' ' -f 1
+```
+
+Field numbering begins at 1.
+
 ## 5. Pipes and Redirection
 
 ### Standard Streams
@@ -140,6 +241,9 @@ Useful for identifying changes in configuration files, source code, and security
 | `<` | Read input from a file |
 | `2>` | Redirect standard error |
 | `2>/dev/null` | Discard standard error |
+| `>/dev/null` | Discard standard output |
+| `&>` | Redirect stdout and stderr in Bash |
+| `2>&1` | Redirect stderr to the current stdout destination |
 | `\|` | Pass output from one command to another |
 
 Examples:
@@ -149,6 +253,36 @@ echo "Hello" > file.txt
 echo "World" >> file.txt
 sort data.txt | uniq -u
 ```
+
+### Discarding Command Output
+
+```bash
+command > /dev/null 2>&1
+```
+
+Equivalent Bash syntax:
+
+```bash
+command &> /dev/null
+```
+
+Redirecting output to `/dev/null` does not prevent a command from executing or modifying files.
+
+The order of redirections matters because file descriptors are processed from left to right.
+
+### Conditional Command Execution
+
+```bash
+command1 && command2
+```
+
+The second command executes only if the first command succeeds.
+
+```bash
+command1 || command2
+```
+
+The second command executes only if the first command fails.
 
 ### Here Documents
 
@@ -162,7 +296,19 @@ Learning Linux commands.
 EOF
 ```
 
+Append multiline content:
+
+```bash
+cat >> notes.md <<'EOF'
+Additional notes.
+EOF
+```
+
 Quoting the delimiter prevents shell variable and command expansion within the supplied content.
+
+The closing delimiter must appear on its own line.
+
+When writing documentation containing nested here-documents, use a distinct outer delimiter to prevent premature termination.
 
 ## 6. Encoding and Decoding
 
@@ -320,6 +466,9 @@ Linux permissions are divided into three categories:
 | Read | r | 4 |
 | Write | w | 2 |
 | Execute | x | 1 |
+| No permissions | - | 0 |
+
+Numeric permissions are calculated by adding the required permission values.
 
 ### chmod
 
@@ -342,6 +491,30 @@ chmod go-rwx private.key
 `chmod o=` removes permissions from others but does not modify group permissions.
 
 For SSH private keys, `chmod 600` is generally appropriate.
+
+### Reading and Executing Files
+
+Read, write, and execute permissions are independent.
+
+Reading a script does not require permission to execute it directly.
+
+```bash
+cat script.sh
+```
+
+Direct execution generally requires execute permission:
+
+```bash
+./script.sh
+```
+
+A readable shell script can also be passed directly to its interpreter:
+
+```bash
+bash script.sh
+```
+
+This does not require the script itself to have execute permission.
 
 ## 9. SSH
 
@@ -449,6 +622,58 @@ nc -zv localhost 8080
 
 Option behavior can vary between Netcat implementations.
 
+### Creating a TCP Listener
+
+Start a listener:
+
+```bash
+nc -l 54321
+```
+
+Connect from another terminal:
+
+```bash
+nc localhost 54321
+```
+
+A listener waits for incoming connections, whereas a client initiates a connection.
+
+A listening port can be created rather than discovered.
+
+### Bidirectional Communication
+
+TCP connections support communication in both directions.
+
+Netcat reads from standard input and writes received data to standard output.
+
+Input can be supplied through:
+
+- Interactive keyboard input
+- Pipes
+- File redirection
+
+Send text through a pipe:
+
+```bash
+echo "hello" | nc localhost 54321
+```
+
+Send the contents of a file:
+
+```bash
+nc localhost 54321 < message.txt
+```
+
+Save received data:
+
+```bash
+nc -l 54321 > received.txt
+```
+
+Netcat transfers streams of bytes and is not limited to file transfers.
+
+Connection termination behavior may vary between implementations.
+
 ## 12. Telnet
 
 Telnet can establish connections to TCP services.
@@ -488,7 +713,7 @@ openssl s_client -connect localhost:8443 -quiet
 |---|---|
 | `s_client` | TLS client utility |
 | `-connect` | Specify destination host and port |
-| `-quiet` | Suppress most diagnostics and disable interactive commands |
+| `-quiet` | Suppress most diagnostics and disable basic interactive commands |
 | `-showcerts` | Display certificates sent by the server |
 | `-servername` | Specify the SNI hostname |
 
@@ -508,13 +733,15 @@ Common failure indicators include:
 
 A successful TCP connection alone does not confirm TLS support.
 
+A successful TLS handshake also does not necessarily establish that the server's identity has been properly verified.
+
 ### Interactive Command Handling
 
 OpenSSL may interpret certain input characters as interactive commands.
 
-For example, an uppercase `K` can trigger a TLS KeyUpdate operation instead of transmitting the intended application data.
+For example, an uppercase `K` at the beginning of an input line can trigger a TLS KeyUpdate operation in supported versions instead of transmitting the intended application data.
 
-The `-quiet` option disables this interactive command handling.
+The `-quiet` option disables basic interactive command handling.
 
 ### Hashing
 
@@ -524,6 +751,44 @@ openssl dgst -sha512 file.txt
 ```
 
 Hashing produces a one-way digest and is not encryption.
+
+### MD5 Hashing
+
+The `md5sum` utility generates a 128-bit MD5 digest represented using 32 hexadecimal characters.
+
+Hash a file:
+
+```bash
+md5sum example.txt
+```
+
+Hash a string:
+
+```bash
+echo hello | md5sum
+```
+
+Hash a string without a trailing newline:
+
+```bash
+printf '%s' hello | md5sum
+```
+
+Extract only the digest:
+
+```bash
+echo hello | md5sum | cut -d ' ' -f 1
+```
+
+The first field contains the checksum, while the remaining output identifies the input source.
+
+Identical input produces identical output.
+
+Even a trailing newline affects the resulting digest.
+
+MD5 is cryptographically broken and should not be used for secure password storage or security-sensitive integrity verification.
+
+A predictable hash does not provide confidentiality.
 
 ### Random Data Generation
 
@@ -595,7 +860,7 @@ nmap -sV -p 8000-8100 localhost
 
 | State | Meaning |
 |---|---|
-| Open | A service is accepting connections |
+| Open | A service is accepting connections or traffic |
 | Closed | No service is listening |
 | Filtered | Packet filtering prevents reliable determination |
 | Open/filtered | Cannot distinguish between open and filtered |
@@ -661,9 +926,13 @@ chmod 600 private.key
 | `id -ru` | Display real user ID |
 | `groups` | Display group memberships |
 
+The `whoami` command identifies the effective user of the executing process.
+
+A script executed by another user may produce different results depending on its execution context.
+
 ### Real and Effective User IDs
 
-- Real UID identifies the user who initiated the process.
+- Real UID identifies the process's real user identity, normally inherited from the invoking process.
 - Effective UID determines the privileges used for many permission checks.
 
 ### SUID
@@ -699,7 +968,7 @@ SUID is useful for programs requiring controlled access to elevated privileges. 
 - Relative paths are interpreted from the current working directory.
 - `/tmp` provides temporary storage.
 - `/dev/null` discards data written to it.
-- `~` represents the home directory.
+- `~` represents the home directory when expanded by the shell.
 - `.` represents the current directory.
 - `..` represents the parent directory.
 
@@ -710,6 +979,8 @@ SUID is useful for programs requiring controlled access to elevated privileges. 
 - `::1` is the IPv6 loopback address.
 - Ports identify network communication endpoints.
 - TCP provides reliable, connection-oriented communication.
+- TCP communication is bidirectional.
+- A client initiates a connection to a listening service.
 - TLS provides encrypted communication over a transport connection.
 - Port scanning discovers accessible network services.
 - Service enumeration identifies the services and protocols behind open ports.
@@ -723,6 +994,12 @@ SUID is useful for programs requiring controlled access to elevated privileges. 
 - Authentication verifies identity.
 - Authorization determines permitted actions.
 - Privilege escalation involves gaining privileges beyond those initially available.
+- Privileged processes may expose sensitive information through improperly configured files.
+- Sensitive temporary files require appropriate access controls.
+- Predictable hashes and filenames do not provide confidentiality.
+- Script execution context affects program behavior.
+- Suppressing terminal output does not prevent side effects.
+- Understanding program behavior is essential before attempting exploitation.
 
 ## 19. Getting Help
 
@@ -740,31 +1017,82 @@ man tar
 man ssh
 man nmap
 man openssl-s_client
+man cut
+man tmux
+man 5 crontab
 ```
 
 Reading documentation, experimenting with commands, and investigating errors are essential parts of independent technical learning.
 
----
+## 20. Terminal Multiplexing
 
-*Updated through Bandit Level 19 → 20. This reference will continue to grow alongside my Linux and cybersecurity journey.*
+Terminal multiplexers allow multiple terminal windows and panes within a single terminal session.
 
----
+### tmux
 
-## Cron and Scheduled Tasks
+tmux is a terminal multiplexer that allows users to create, manage, detach from, and reconnect to terminal sessions.
 
-Cron is a Linux daemon that executes commands
-and scripts at scheduled intervals.
+| Command | Description |
+|---|---|
+| `tmux` | Start a session |
+| `tmux ls` | List existing sessions |
+| `tmux attach` | Attach to an existing session |
+| `tmux new -s lab` | Create a named session |
+| `tmux attach -t lab` | Attach to a named session |
+| `tmux kill-session -t lab` | Terminate a named session |
+
+### Keyboard Shortcuts
+
+The default tmux prefix is `Ctrl+b`.
+
+| Shortcut after prefix | Description |
+|---|---|
+| `c` | Create a window |
+| `%` | Split into side-by-side panes |
+| `"` | Split into top-and-bottom panes |
+| Arrow keys | Switch between panes |
+| `n` | Switch to the next window |
+| `p` | Switch to the previous window |
+| `z` | Toggle pane zoom |
+| `d` | Detach from the session |
+
+### Sessions, Windows and Panes
+
+- A session contains one or more windows.
+- A window contains one or more panes.
+- A pane provides an individual terminal environment.
+- Detaching from a session does not terminate its running processes.
+
+### Terminal Compatibility
+
+The `TERM` environment variable identifies the terminal type.
+
+Some remote systems may not have the terminal definitions required by modern terminal emulators such as Kitty.
+
+A compatible terminal definition can be specified temporarily:
+
+```bash
+TERM=xterm-256color tmux
+```
+
+This changes the environment variable for the invoked command rather than permanently modifying the shell configuration.
+
+## 21. Cron and Scheduled Tasks
+
+Cron is a Linux scheduling daemon that executes commands and scripts at predefined intervals.
 
 ### Important Locations
 
 | Path | Purpose |
 |---|---|
-| `/etc/crontab` | System-wide cron configuration |
+| `/etc/crontab` | System-wide crontab |
 | `/etc/cron.d/` | Individual system cron configurations |
-| `/etc/cron.daily/` | Daily maintenance scripts |
 | `/etc/cron.hourly/` | Hourly maintenance scripts |
+| `/etc/cron.daily/` | Daily maintenance scripts |
 | `/etc/cron.weekly/` | Weekly maintenance scripts |
 | `/etc/cron.monthly/` | Monthly maintenance scripts |
+
+The availability and scheduling of these directories depend on the system configuration.
 
 ### Commands
 
@@ -773,13 +1101,33 @@ and scripts at scheduled intervals.
 | `crontab -l` | List personal cron jobs |
 | `crontab -e` | Edit personal cron jobs |
 | `crontab -r` | Remove all personal cron jobs |
-| `man 5 crontab` | Display cron syntax documentation |
+| `man 5 crontab` | Display crontab syntax documentation |
 
 ### Cron Syntax
 
-System cron jobs follow this format:
+System crontab format:
 
-minute hour day month weekday user command
+```text
+minute hour day-of-month month day-of-week user command
+```
+
+Personal crontab format:
+
+```text
+minute hour day-of-month month day-of-week command
+```
+
+| Field | Accepted Range |
+|---|---|
+| Minute | 0-59 |
+| Hour | 0-23 |
+| Day of month | 1-31 |
+| Month | 1-12 |
+| Day of week | 0-7 |
+
+Both 0 and 7 commonly represent Sunday.
+
+### Scheduling Expressions
 
 | Expression | Frequency |
 |---|---|
@@ -790,197 +1138,131 @@ minute hour day month weekday user command
 | `0 0 * * *` | Every midnight |
 | `@reboot` | When the cron daemon starts |
 
-System cron jobs specify the executing user.
-Personal cron jobs execute as the crontab owner.
-
-## Output Redirection
+### Scheduling Operators
 
 | Operator | Description |
 |---|---|
-| `>` | Redirect stdout, overwriting the destination |
-| `>>` | Append stdout to the destination |
-| `2>` | Redirect stderr |
-| `&>` | Redirect stdout and stderr in Bash |
-| `2>&1` | Redirect stderr to the current stdout destination |
-| `/dev/null` | Discard data written to this device |
-| `&&` | Execute the next command only after success |
+| `*` | Match all valid values |
+| `/` | Specify step intervals |
+| `,` | Separate multiple values |
+| `-` | Specify a range of values |
 
-Redirecting output to /dev/null does not prevent
-a command from executing or modifying files.
+### Example Cron Job
 
-## Find: Advanced Options
+```text
+*/5 * * * * username /usr/local/bin/example.sh
+```
 
-| Option | Description |
-|---|---|
-| `-amin +60` | Access age exceeds 60 whole minutes |
-| `-mmin +60` | Modification age exceeds 60 whole minutes |
-| `-cmin +60` | Status-change age exceeds 60 whole minutes |
-| `-atime` | Access age in days |
-| `-mtime` | Modification age in days |
-| `-ctime` | Inode status-change age in days |
-| `-type f` | Match regular files |
-| `-type d` | Match directories |
-| `-type l` | Match symbolic links |
-| `-empty` | Match empty files or directories |
-| `-delete` | Delete matching entries |
+This system cron entry executes the specified script as `username` every five minutes.
 
-Note: ctime represents inode status-change time,
-not file creation time.
+### Execution Context
 
-## Terminal Multiplexing: tmux
+System cron jobs specify the user responsible for executing the command.
 
-tmux allows multiple terminal windows and panes
-within a single terminal session.
+Personal cron jobs execute as the owner of the crontab.
 
-| Command | Description |
-|---|---|
-| `tmux` | Start a session |
-| `tmux ls` | List existing sessions |
-| `tmux attach` | Attach to an existing session |
-| `tmux new -s lab` | Create a named session |
-| `TERM=xterm-256color tmux` | Start with an alternative terminal definition |
+The permissions and environment of a scheduled process may differ from those of the currently logged-in user.
 
-### Keyboard Shortcuts
+### Output Redirection
 
-The default prefix is Ctrl+b.
+Cron jobs frequently redirect their output to avoid unnecessary messages.
 
-| Shortcut after prefix | Description |
-|---|---|
-| `c` | Create a window |
-| `%` | Split into side-by-side panes |
-| `"` | Split into top-and-bottom panes |
-| Arrow keys | Switch between panes |
-| `n` | Next window |
-| `p` | Previous window |
-| `z` | Toggle pane zoom |
-| `d` | Detach from the session |
+```text
+*/5 * * * * username /usr/local/bin/example.sh > /dev/null 2>&1
+```
 
-## Netcat: Bidirectional Communication
+Discarding output does not prevent the scheduled script from executing or modifying files.
 
-Netcat transfers streams of bytes over network
-connections. It is not limited to file transfers.
+### Script Analysis
 
-By default, Netcat reads from stdin and writes
-received data to stdout.
+When examining a scheduled script, identify:
 
-Example listener:
+- The user executing the script
+- The execution frequency
+- Files being read or modified
+- Variables and command substitutions
+- File permissions
+- Output redirection
+- Temporary files and their locations
 
-    nc -l 54321
+A script can often be understood by reading its contents without executing it.
 
-Example client:
+## 22. Bash Scripting Fundamentals
 
-    nc localhost 54321
+### Variables
 
-Once connected, both endpoints can exchange text.
+Assign a value to a variable:
 
-Input can be supplied through keyboard input,
-pipes or file redirection.
-
-## User Identification
-
-### whoami
-
-Displays the effective username of the executing
-process.
-
-    whoami
-
-A script executed by another user may produce
-different results depending on its execution context.
-
-## Bash Variables and Command Substitution
-
-Assign a variable:
-
-    username="alice"
+```bash
+username="alice"
+```
 
 Access its value:
 
-    echo "$username"
+```bash
+echo "$username"
+```
 
-Store the output of a command:
+Variable assignments must not contain spaces around the assignment operator.
 
-    current_user=$(whoami)
+Double quotes preserve spaces within expanded variable values.
 
-Command substitution allows command output to be
-captured and reused within a script.
+### Command Substitution
 
-## MD5 Hashing
+Command substitution captures the standard output of a command.
 
-The md5sum command generates a 128-bit MD5 digest,
-represented using 32 hexadecimal characters.
+```bash
+current_user=$(whoami)
+echo "$current_user"
+```
 
-    md5sum example.txt
+The resulting value can be stored in a variable and reused within a script.
 
-Hash a string:
+Command substitution removes trailing newline characters from the captured output.
 
-    echo hello | md5sum
+### Combining Commands
 
-Identical input produces identical output.
-The newline added by echo also affects the hash.
+Commands can be combined using pipes and command substitution.
 
-MD5 is cryptographically broken and should not
-be used for secure password storage or modern
-cryptographic integrity verification.
+```bash
+checksum=$(echo hello | md5sum | cut -d ' ' -f 1)
+echo "$checksum"
+```
 
-## Text Processing: cut
+The pipeline performs three operations:
 
-The cut command extracts selected portions of text.
+1. Generates the input string.
+2. Calculates its MD5 digest.
+3. Extracts the checksum from the resulting output.
 
-| Option | Description |
-|---|---|
-| `-d` | Specify a delimiter |
-| `-f` | Select fields |
-| `-c` | Select character positions |
-| `-b` | Select byte positions |
+The resulting checksum is stored in the variable.
 
-Examples:
+### Execution Context
 
-    echo "alice:1000:linux" | cut -d ':' -f 1
+The same script may produce different results when executed by different users.
 
-Output:
+```bash
+current_user=$(whoami)
+echo "Executing as $current_user"
+```
 
-    alice
+Understanding which user executes a script is important when analyzing scheduled tasks and privileged processes.
 
-Extract only an MD5 checksum:
+### Predictable Values
 
-    echo hello | md5sum | cut -d ' ' -f 1
+A script may generate filenames or other values from deterministic inputs.
 
-The first field contains the checksum, while the
-remaining output identifies the input source.
+```bash
+username="alice"
+checksum=$(echo "$username" | md5sum | cut -d ' ' -f 1)
+```
 
-## Linux Permissions: Numeric Mode
+The same input produces the same checksum.
 
-| Value | Permission |
-|---|---|
-| 4 | Read |
-| 2 | Write |
-| 1 | Execute |
-| 0 | No permissions |
+Hashing predictable information does not make that information secret.
 
-Example:
+Sensitive temporary files should be protected through appropriate permissions and securely generated filenames.
 
-    chmod 644 example.txt
+---
 
-Permissions:
-
-- Owner: read and write
-- Group: read
-- Others: read
-
-Reading, writing and executing are independent
-permissions.
-
-## Security Lessons: Levels 20-23
-
-- A network listener can be created rather than discovered.
-- TCP connections support bidirectional communication.
-- Privileged processes may expose sensitive information.
-- Reading a script does not require executing it.
-- Execution context affects script behaviour.
-- Predictable hashes do not provide confidentiality.
-- Sensitive temporary files require proper access controls.
-- Discarding terminal output does not prevent side effects.
-- Understanding a program is often more useful than
-  attempting to exploit it immediately.
-
+*Updated through Bandit Level 22 → 23. This reference will continue to grow alongside my Linux and cybersecurity journey.*

@@ -10,8 +10,8 @@ Bandit is a beginner-friendly wargame designed to teach Linux fundamentals and c
 
 ## Current Progress
 
-- **Challenges completed:** 20
-- **Current level:** Bandit 20
+- **Challenges completed:** 23
+- **Current level:** Bandit 23
 - **Status:** In Progress
 
 ## Repository Structure
@@ -23,7 +23,7 @@ bandit-wargame/
 │   ├── level-00.md
 │   ├── level-01.md
 │   ├── ...
-│   └── level-19.md
+│   └── level-22.md
 └── notes/
     └── linux-commands.md
 ```
@@ -52,10 +52,14 @@ bandit-wargame/
 | [17 → 18](levels/level-17.md) | File comparison using diff | Completed |
 | [18 → 19](levels/level-18.md) | Remote command execution through SSH | Completed |
 | [19 → 20](levels/level-19.md) | SUID-based privilege escalation | Completed |
+| [20 → 21](levels/level-20.md) | TCP listeners and bidirectional communication | Completed |
+| [21 → 22](levels/level-21.md) | Cron jobs and privileged script analysis | Completed |
+| [22 → 23](levels/level-22.md) | Script execution context and predictable MD5 hashes | Completed |
 
 ## Skills Acquired
 
 ### Linux Fundamentals
+
 - Filesystem navigation
 - File permissions and ownership
 - File identification and manipulation
@@ -64,23 +68,33 @@ bandit-wargame/
 - File comparison
 - Shell initialization and configuration
 - Interactive and non-interactive shells
+- Terminal multiplexing using tmux
+- Scheduled task analysis using cron
+- Bash variables and command substitution
+- Script execution context
+- File timestamp analysis
 
 ### Data Manipulation
+
 - Base64 encoding and decoding
 - ROT13 substitution
 - Hexadecimal dump reconstruction
 - File compression and decompression
 - Archive extraction
+- Delimiter-based text extraction using cut
 
 ### Networking
+
 - SSH remote access
 - Secure file transfers using SCP
 - TCP communication using Netcat and Telnet
 - Port scanning using Nmap
 - Network service enumeration
 - Remote command execution
+- TCP listeners and bidirectional communication
 
 ### Cryptography and Security
+
 - SSH private-key authentication
 - SSL/TLS communication using OpenSSL
 - TLS service identification
@@ -88,6 +102,9 @@ bandit-wargame/
 - SUID permissions
 - Real and effective user IDs
 - Linux privilege escalation fundamentals
+- MD5 hashing and its limitations
+- Privileged script analysis
+- Security implications of predictable temporary filenames
 
 ## Personal Notes
 
@@ -117,12 +134,9 @@ All security experiments are conducted within the authorized OverTheWire wargame
 - [OpenSSL Documentation](https://docs.openssl.org/)
 - [Nmap Documentation](https://nmap.org/book/man.html)
 - [GNU Coreutils Documentation](https://www.gnu.org/software/coreutils/manual/)
+- [tmux Documentation](https://github.com/tmux/tmux/wiki)
+- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
 
 ---
 
 *Learning Linux and cybersecurity, one level at a time.*
-
-- [x] [Level 20 → 21](levels/level-20.md)
-- [x] [Level 21 → 22](levels/level-21.md)
-- [x] [Level 22 → 23](levels/level-22.md)
-
