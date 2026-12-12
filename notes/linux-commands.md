@@ -747,3 +747,240 @@ Reading documentation, experimenting with commands, and investigating errors are
 ---
 
 *Updated through Bandit Level 19 → 20. This reference will continue to grow alongside my Linux and cybersecurity journey.*
+
+---
+
+## Cron and Scheduled Tasks
+
+Cron is a Linux daemon that executes commands
+and scripts at scheduled intervals.
+
+### Important Locations
+
+| Path | Purpose |
+|---|---|
+| `/etc/crontab` | System-wide cron configuration |
+| `/etc/cron.d/` | Individual system cron configurations |
+| `/etc/cron.daily/` | Daily maintenance scripts |
+| `/etc/cron.hourly/` | Hourly maintenance scripts |
+| `/etc/cron.weekly/` | Weekly maintenance scripts |
+| `/etc/cron.monthly/` | Monthly maintenance scripts |
+
+### Commands
+
+| Command | Description |
+|---|---|
+| `crontab -l` | List personal cron jobs |
+| `crontab -e` | Edit personal cron jobs |
+| `crontab -r` | Remove all personal cron jobs |
+| `man 5 crontab` | Display cron syntax documentation |
+
+### Cron Syntax
+
+System cron jobs follow this format:
+
+minute hour day month weekday user command
+
+| Expression | Frequency |
+|---|---|
+| `* * * * *` | Every minute |
+| `*/5 * * * *` | Every five minutes |
+| `*/30 * * * *` | Every thirty minutes |
+| `0 * * * *` | Every hour |
+| `0 0 * * *` | Every midnight |
+| `@reboot` | When the cron daemon starts |
+
+System cron jobs specify the executing user.
+Personal cron jobs execute as the crontab owner.
+
+## Output Redirection
+
+| Operator | Description |
+|---|---|
+| `>` | Redirect stdout, overwriting the destination |
+| `>>` | Append stdout to the destination |
+| `2>` | Redirect stderr |
+| `&>` | Redirect stdout and stderr in Bash |
+| `2>&1` | Redirect stderr to the current stdout destination |
+| `/dev/null` | Discard data written to this device |
+| `&&` | Execute the next command only after success |
+
+Redirecting output to /dev/null does not prevent
+a command from executing or modifying files.
+
+## Find: Advanced Options
+
+| Option | Description |
+|---|---|
+| `-amin +60` | Access age exceeds 60 whole minutes |
+| `-mmin +60` | Modification age exceeds 60 whole minutes |
+| `-cmin +60` | Status-change age exceeds 60 whole minutes |
+| `-atime` | Access age in days |
+| `-mtime` | Modification age in days |
+| `-ctime` | Inode status-change age in days |
+| `-type f` | Match regular files |
+| `-type d` | Match directories |
+| `-type l` | Match symbolic links |
+| `-empty` | Match empty files or directories |
+| `-delete` | Delete matching entries |
+
+Note: ctime represents inode status-change time,
+not file creation time.
+
+## Terminal Multiplexing: tmux
+
+tmux allows multiple terminal windows and panes
+within a single terminal session.
+
+| Command | Description |
+|---|---|
+| `tmux` | Start a session |
+| `tmux ls` | List existing sessions |
+| `tmux attach` | Attach to an existing session |
+| `tmux new -s lab` | Create a named session |
+| `TERM=xterm-256color tmux` | Start with an alternative terminal definition |
+
+### Keyboard Shortcuts
+
+The default prefix is Ctrl+b.
+
+| Shortcut after prefix | Description |
+|---|---|
+| `c` | Create a window |
+| `%` | Split into side-by-side panes |
+| `"` | Split into top-and-bottom panes |
+| Arrow keys | Switch between panes |
+| `n` | Next window |
+| `p` | Previous window |
+| `z` | Toggle pane zoom |
+| `d` | Detach from the session |
+
+## Netcat: Bidirectional Communication
+
+Netcat transfers streams of bytes over network
+connections. It is not limited to file transfers.
+
+By default, Netcat reads from stdin and writes
+received data to stdout.
+
+Example listener:
+
+    nc -l 54321
+
+Example client:
+
+    nc localhost 54321
+
+Once connected, both endpoints can exchange text.
+
+Input can be supplied through keyboard input,
+pipes or file redirection.
+
+## User Identification
+
+### whoami
+
+Displays the effective username of the executing
+process.
+
+    whoami
+
+A script executed by another user may produce
+different results depending on its execution context.
+
+## Bash Variables and Command Substitution
+
+Assign a variable:
+
+    username="alice"
+
+Access its value:
+
+    echo "$username"
+
+Store the output of a command:
+
+    current_user=$(whoami)
+
+Command substitution allows command output to be
+captured and reused within a script.
+
+## MD5 Hashing
+
+The md5sum command generates a 128-bit MD5 digest,
+represented using 32 hexadecimal characters.
+
+    md5sum example.txt
+
+Hash a string:
+
+    echo hello | md5sum
+
+Identical input produces identical output.
+The newline added by echo also affects the hash.
+
+MD5 is cryptographically broken and should not
+be used for secure password storage or modern
+cryptographic integrity verification.
+
+## Text Processing: cut
+
+The cut command extracts selected portions of text.
+
+| Option | Description |
+|---|---|
+| `-d` | Specify a delimiter |
+| `-f` | Select fields |
+| `-c` | Select character positions |
+| `-b` | Select byte positions |
+
+Examples:
+
+    echo "alice:1000:linux" | cut -d ':' -f 1
+
+Output:
+
+    alice
+
+Extract only an MD5 checksum:
+
+    echo hello | md5sum | cut -d ' ' -f 1
+
+The first field contains the checksum, while the
+remaining output identifies the input source.
+
+## Linux Permissions: Numeric Mode
+
+| Value | Permission |
+|---|---|
+| 4 | Read |
+| 2 | Write |
+| 1 | Execute |
+| 0 | No permissions |
+
+Example:
+
+    chmod 644 example.txt
+
+Permissions:
+
+- Owner: read and write
+- Group: read
+- Others: read
+
+Reading, writing and executing are independent
+permissions.
+
+## Security Lessons: Levels 20-23
+
+- A network listener can be created rather than discovered.
+- TCP connections support bidirectional communication.
+- Privileged processes may expose sensitive information.
+- Reading a script does not require executing it.
+- Execution context affects script behaviour.
+- Predictable hashes do not provide confidentiality.
+- Sensitive temporary files require proper access controls.
+- Discarding terminal output does not prevent side effects.
+- Understanding a program is often more useful than
+  attempting to exploit it immediately.
+
