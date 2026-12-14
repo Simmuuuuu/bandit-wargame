@@ -10,8 +10,8 @@ Bandit is a beginner-friendly wargame designed to teach Linux fundamentals and c
 
 ## Current Progress
 
-- **Challenges completed:** 23
-- **Current level:** Bandit 23
+- **Challenges completed:** 25
+- **Current level:** Bandit 25
 - **Status:** In Progress
 
 ## Repository Structure
@@ -23,7 +23,7 @@ bandit-wargame/
 │   ├── level-00.md
 │   ├── level-01.md
 │   ├── ...
-│   └── level-22.md
+│   └── level-24.md
 └── notes/
     └── linux-commands.md
 ```
@@ -55,6 +55,8 @@ bandit-wargame/
 | [20 → 21](levels/level-20.md) | TCP listeners and bidirectional communication | Completed |
 | [21 → 22](levels/level-21.md) | Cron jobs and privileged script analysis | Completed |
 | [22 → 23](levels/level-22.md) | Script execution context and predictable MD5 hashes | Completed |
+| [23 → 24](levels/level-23.md) | Scheduled script execution and file permissions | Completed |
+| [24 → 25](levels/level-24.md) | Bash scripting and network authentication | Completed |
 
 ## Skills Acquired
 
@@ -69,10 +71,13 @@ bandit-wargame/
 - Shell initialization and configuration
 - Interactive and non-interactive shells
 - Terminal multiplexing using tmux
-- Scheduled task analysis using cron
+- Cron jobs and scheduled tasks
 - Bash variables and command substitution
 - Script execution context
-- File timestamp analysis
+- File timestamps
+- Bash loops and conditional statements
+- String length and numeric comparisons
+- Command output validation
 
 ### Data Manipulation
 
@@ -81,7 +86,8 @@ bandit-wargame/
 - Hexadecimal dump reconstruction
 - File compression and decompression
 - Archive extraction
-- Delimiter-based text extraction using cut
+- Field extraction using cut
+- String processing
 
 ### Networking
 
@@ -92,6 +98,7 @@ bandit-wargame/
 - Network service enumeration
 - Remote command execution
 - TCP listeners and bidirectional communication
+- Network service response analysis
 
 ### Cryptography and Security
 
@@ -104,7 +111,10 @@ bandit-wargame/
 - Linux privilege escalation fundamentals
 - MD5 hashing and its limitations
 - Privileged script analysis
-- Security implications of predictable temporary filenames
+- Predictable temporary filenames
+- Scheduled task security
+- Authentication rate limiting
+- Limitations of short authentication PINs
 
 ## Personal Notes
 
@@ -117,7 +127,7 @@ A growing reference of commands, utilities, and technical concepts encountered t
 Each level write-up includes:
 
 - Challenge objective
-- Solution and relevant commands
+- Solution approach and relevant commands where recorded
 - Concepts learned
 - Key takeaway
 
@@ -134,9 +144,8 @@ All security experiments are conducted within the authorized OverTheWire wargame
 - [OpenSSL Documentation](https://docs.openssl.org/)
 - [Nmap Documentation](https://nmap.org/book/man.html)
 - [GNU Coreutils Documentation](https://www.gnu.org/software/coreutils/manual/)
-- [tmux Documentation](https://github.com/tmux/tmux/wiki)
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
+- [tmux Documentation](https://github.com/tmux/tmux/wiki)
 
 ---
 
-*Learning Linux and cybersecurity, one level at a time.*

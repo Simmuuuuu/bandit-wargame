@@ -1265,4 +1265,151 @@ Sensitive temporary files should be protected through appropriate permissions an
 
 ---
 
-*Updated through Bandit Level 22 → 23. This reference will continue to grow alongside my Linux and cybersecurity journey.*
+
+## 23. Bash Loops
+
+Loops allow a block of commands to be executed repeatedly.
+
+### For Loop
+
+```bash
+for item in apple banana orange
+do
+    echo "$item"
+done
+```
+
+### While Loop
+
+```bash
+count=1
+
+while [ "$count" -le 5 ]
+do
+    echo "$count"
+    count=$((count + 1))
+done
+```
+
+### Loop Control Statements
+
+| Statement | Description |
+|---|---|
+| `break` | Terminates the current loop |
+| `continue` | Skips to the next iteration |
+
+## 24. Bash Conditional Expressions
+
+Conditional statements allow scripts to make decisions.
+
+### If-Else Statement
+
+```bash
+number=10
+
+if [ "$number" -gt 5 ]; then
+    echo "Greater than five"
+else
+    echo "Five or less"
+fi
+```
+
+### Numeric Comparison Operators
+
+| Operator | Description |
+|---|---|
+| `-eq` | Equal to |
+| `-ne` | Not equal to |
+| `-gt` | Greater than |
+| `-lt` | Less than |
+| `-ge` | Greater than or equal to |
+| `-le` | Less than or equal to |
+
+### String Test Operators
+
+| Operator | Description |
+|---|---|
+| `-n` | String is not empty |
+| `-z` | String is empty |
+| `=` | Strings are equal |
+| `!=` | Strings are not equal |
+
+### String Length
+
+The `${#variable}` expression returns the length of a string.
+
+```bash
+message="Hello"
+
+echo "${#message}"
+```
+
+Output:
+
+```text
+5
+```
+
+Spaces and embedded newline characters contribute to
+the length of a string.
+
+### Command Substitution
+
+Command substitution captures standard output and
+stores it in a variable.
+
+```bash
+output=$(echo "Hello World")
+
+echo "$output"
+```
+
+### Important Distinctions
+
+- A non-empty string does not necessarily indicate success.
+- Standard output and standard error are separate streams.
+- A program may report an unsuccessful operation through stdout.
+- Redirecting stderr does not suppress stdout.
+- Command output and command exit status are different concepts.
+
+## 25. Scheduled Task and Authentication Security
+
+### Scheduled Task Security
+
+- Automated scripts should validate their inputs.
+- File ownership and permissions must be properly enforced.
+- Privileged processes should follow the principle of least privilege.
+- Temporary files should not expose sensitive information.
+
+### Authentication Security
+
+- Short PINs have a limited number of possible combinations.
+- Rate limiting helps prevent repeated authentication attempts.
+- Authentication failures should be monitored.
+- Credentials should never be committed to public repositories.
+
+### SSH Key File Identification
+
+The file command can identify recognizable SSH key formats.
+
+```bash
+file mykey
+```
+
+Possible output:
+
+```text
+mykey: OpenSSH private key
+```
+
+An ASCII text classification does not necessarily mean
+that a key is invalid.
+
+File identification is not cryptographic validation.
+
+Changing a filename, extension or permissions does
+not convert ordinary text into an SSH private key.
+
+---
+
+*Updated through Bandit Level 24 → 25. This reference will continue to grow alongside my Linux and cybersecurity journey.*
