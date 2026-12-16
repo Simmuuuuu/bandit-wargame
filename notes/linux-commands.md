@@ -1410,6 +1410,199 @@ File identification is not cryptographic validation.
 Changing a filename, extension or permissions does
 not convert ordinary text into an SSH private key.
 
+## 26. Git and Version Control
+
+Git is a distributed version control system used to track changes to files and manage project history.
+
+### Basic Git Commands
+
+| Command | Description |
+|---|---|
+| `git init` | Initialize a repository |
+| `git clone` | Clone an existing repository |
+| `git status` | Display working directory status |
+| `git log` | Display commit history |
+| `git diff` | Display differences between versions |
+| `git branch` | Manage branches |
+| `git tag` | Manage tags |
+| `git add` | Stage changes |
+| `git commit` | Record staged changes |
+| `git push` | Transfer local commits to a remote |
+| `git pull` | Fetch and integrate remote changes |
+| `git fetch` | Download remote objects and references |
+| `git remote -v` | Display configured remotes |
+| `git show` | Display information about a Git object |
+
+### Cloning over SSH
+
+```bash
+git clone ssh://user@example.com:2222/project.git
+```
+
+The SSH URL specifies the username, hostname, port and repository path.
+
+### Repository Structure
+
+The `.git` directory contains internal repository data, including:
+
+- Git objects
+- References
+- Repository configuration
+- Commit history
+- Staging area information
+
+The working directory contains the checked-out files.
+
+### Git Diff
+
+Git diff displays changes between file versions.
+
+```diff
+-Old content
++New content
+ Unchanged content
+```
+
+| Prefix | Meaning |
+|---|---|
+| `-` | Removed line |
+| `+` | Added line |
+| Space | Unchanged context line |
+
+### Diff Hunk Headers
+
+```diff
+@@ -5,3 +5,4 @@
+```
+
+General syntax:
+
+```text
+@@ -old_start,old_count +new_start,new_count @@
+```
+
+The old version contains three lines starting at line five. The new version contains four lines starting at line five.
+
+When the count is one, Git may omit it.
+
+Example:
+
+```diff
+@@ -0,0 +1 @@
+```
+
+This indicates that one line was added where no previous lines existed.
+
+Another example:
+
+```diff
+@@ -5,3 +5,4 @@
+ Apple
+ Banana
++Mango
+ Orange
+```
+
+The old version contains three lines, while the new version contains four lines because Mango was added.
+
+### Diff Index Headers
+
+```diff
+index 0000000..029ba42
+```
+
+| Component | Meaning |
+|---|---|
+| `0000000` | No previous blob |
+| `..` | Separates old and new object hashes |
+| `029ba42` | Abbreviated new blob hash |
+
+A blob stores file contents independently of the filename.
+
+### Git Objects
+
+| Object | Purpose |
+|---|---|
+| Blob | Stores file contents |
+| Tree | Stores directory structure and references |
+| Commit | Records a snapshot and its metadata |
+| Tag | Stores an annotated tag and its target reference |
+
+A commit hash identifies a commit, whereas a blob hash identifies a file's stored contents.
+
+### Git Branches
+
+A branch is a movable reference to a commit.
+
+Local branches exist within the local repository.
+
+Remote-tracking branches represent the last known state of branches on a remote repository.
+
+Remote-tracking references are updated through operations such as fetching.
+
+### Git Tags
+
+Tags provide named references to particular repository objects.
+
+Two common types are:
+
+- Lightweight tags: simple object references.
+- Annotated tags: tag objects containing metadata, such as a message and tagger information.
+
+Unlike branches, tags are generally intended to remain fixed.
+
+Tags are commonly used to identify software releases.
+
+### Git Workflow
+
+```text
+Working directory
+        |
+        | git add
+        v
+Staging area
+        |
+        | git commit
+        v
+Local repository
+        |
+        | git push
+        v
+Remote repository
+```
+
+Example:
+
+```bash
+git add README.md
+git commit -m "Update documentation"
+git push
+```
+
+### Git Ignore Rules
+
+The `.gitignore` file specifies patterns for files that Git should normally leave untracked.
+
+Example:
+
+```gitignore
+*.log
+.env
+.venv/
+__pycache__/
+```
+
+Ignore rules do not automatically remove files that are already tracked.
+
+### Version Control Security
+
+- Never commit passwords, tokens or private keys.
+- Removing a secret from a current file does not necessarily remove it from repository history.
+- Rotate credentials that have been exposed.
+- Review changes before committing and pushing.
+- Restrict access to sensitive repositories.
+- Git authentication and operating system account authentication are separate mechanisms.
+
 ---
 
-*Updated through Bandit Level 24 → 25. This reference will continue to grow alongside my Linux and cybersecurity journey.*
+*Updated through Bandit Level 31 → 32. This reference will continue to grow alongside my Linux and cybersecurity journey.*

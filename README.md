@@ -10,8 +10,8 @@ Bandit is a beginner-friendly wargame designed to teach Linux fundamentals and c
 
 ## Current Progress
 
-- **Challenges completed:** 25
-- **Current level:** Bandit 25
+- **Challenges completed:** 32
+- **Current level:** Bandit 32
 - **Status:** In Progress
 
 ## Repository Structure
@@ -23,7 +23,7 @@ bandit-wargame/
 │   ├── level-00.md
 │   ├── level-01.md
 │   ├── ...
-│   └── level-24.md
+│   └── level-31.md
 └── notes/
     └── linux-commands.md
 ```
@@ -57,6 +57,13 @@ bandit-wargame/
 | [22 → 23](levels/level-22.md) | Script execution context and predictable MD5 hashes | Completed |
 | [23 → 24](levels/level-23.md) | Scheduled script execution and file permissions | Completed |
 | [24 → 25](levels/level-24.md) | Bash scripting and network authentication | Completed |
+
+| [26 → 27](levels/level-26.md) | SUID and execution privileges | Completed |
+| [27 → 28](levels/level-27.md) | Git cloning over SSH | Completed |
+| [28 → 29](levels/level-28.md) | Git history and file comparison | Completed |
+| [29 → 30](levels/level-29.md) | Local and remote-tracking branches | Completed |
+| [30 → 31](levels/level-30.md) | Git tags and repository references | Completed |
+| [31 → 32](levels/level-31.md) | Git staging, commits and remote updates | Completed |
 
 ## Skills Acquired
 
@@ -115,6 +122,18 @@ bandit-wargame/
 - Scheduled task security
 - Authentication rate limiting
 - Limitations of short authentication PINs
+
+### Git and Version Control
+- Cloning repositories over SSH
+- Repository structure and metadata
+- Commit history and file revisions
+- Git diff interpretation
+- Local and remote-tracking branches
+- Git tags and references
+- Git objects and blob hashes
+- Staging, committing and pushing changes
+- Git ignore rules
+- Sensitive information in version control
 
 ## Personal Notes
 
