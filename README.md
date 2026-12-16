@@ -57,7 +57,7 @@ bandit-wargame/
 | [22 → 23](levels/level-22.md) | Script execution context and predictable MD5 hashes | Completed |
 | [23 → 24](levels/level-23.md) | Scheduled script execution and file permissions | Completed |
 | [24 → 25](levels/level-24.md) | Bash scripting and network authentication | Completed |
-
+| [25 → 26](levels/level-25.md) | Custom login shells and terminal behavior | Completed |
 | [26 → 27](levels/level-26.md) | SUID and execution privileges | Completed |
 | [27 → 28](levels/level-27.md) | Git cloning over SSH | Completed |
 | [28 → 29](levels/level-28.md) | Git history and file comparison | Completed |
