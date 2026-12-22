@@ -1603,6 +1603,320 @@ Ignore rules do not automatically remove files that are already tracked.
 - Restrict access to sensitive repositories.
 - Git authentication and operating system account authentication are separate mechanisms.
 
+## 27. Shell Internals and Parameter Expansion
+
+### Shell Implementations
+
+A shell is a command interpreter that provides an
+interface between the user and the operating system.
+
+| Shell | Description |
+|---|---|
+| `sh` | Bourne-style shell interface |
+| `bash` | Bourne Again Shell |
+| `dash` | Lightweight POSIX-compatible shell |
+| `ash` | Almquist shell |
+| `ksh` | Korn shell |
+| `zsh` | Z shell |
+| `fish` | Friendly Interactive Shell |
+
+The name `sh` does not necessarily identify a specific
+shell implementation.
+
+On modern Linux systems, `/bin/sh` commonly points
+to another compatible shell implementation.
+
+### Identifying Shells
+
+```bash
+echo "$SHELL"
+ls -l /bin/sh
+ps -p $$
+```
+
+| Command | Purpose |
+|---|---|
+| `echo "$SHELL"` | Display the configured shell environment variable |
+| `ls -l /bin/sh` | Inspect the system's sh executable or symbolic link |
+| `ps -p $$` | Inspect the current shell process |
+
+The configured login shell and the currently running
+shell are not necessarily the same.
+
+### Shell Variables
+
+Shell variables store values that can be referenced
+during shell execution.
+
+```bash
+NAME="Linux"
+echo "$NAME"
+```
+
+Output:
+
+```text
+Linux
+```
+
+Variable assignments must not contain spaces around
+the assignment operator.
+
+Variable names are case-sensitive.
+
+```bash
+NAME="Linux"
+name="Fedora"
+
+echo "$NAME"
+echo "$name"
+```
+
+Output:
+
+```text
+Linux
+Fedora
+```
+
+### Environment Variables
+
+Environment variables are passed to child processes
+when those processes are launched.
+
+```bash
+export PROJECT="example"
+```
+
+| Variable | Description |
+|---|---|
+| `$HOME` | User's home directory |
+| `$USER` | Username |
+| `$SHELL` | Configured shell |
+| `$PATH` | Executable search directories |
+| `$PWD` | Current working directory |
+| `$OLDPWD` | Previous working directory |
+| `$TERM` | Terminal type |
+| `$LANG` | Language and locale settings |
+
+Useful commands:
+
+```bash
+env
+printenv
+printenv HOME
+```
+
+Remove a variable:
+
+```bash
+unset PROJECT
+```
+
+Shell variables are not automatically inherited by
+child processes unless they are exported.
+
+### Variable Expansion
+
+Variable expansion replaces a variable reference
+with its stored value.
+
+```bash
+FILE="report"
+echo "${FILE}.txt"
+```
+
+Output:
+
+```text
+report.txt
+```
+
+Braces distinguish the variable name from adjacent
+characters.
+
+### Quoting and Expansion
+
+```bash
+NAME="Linux"
+
+echo "$NAME"
+echo '$NAME'
+```
+
+Output:
+
+```text
+Linux
+$NAME
+```
+
+| Quoting | Behavior |
+|---|---|
+| Double quotes | Allow parameter expansion while preserving spaces |
+| Single quotes | Preserve literal characters |
+| Unquoted | May allow word splitting and pathname expansion |
+
+Quoting is important when working with filenames
+and variable values containing spaces.
+
+### Special Shell Parameters
+
+Shells provide predefined parameters that represent
+information about their execution environment.
+
+| Parameter | Description |
+|---|---|
+| `$0` | Shell or script invocation name |
+| `$1`, `$2`, etc. | Positional arguments |
+| `$#` | Number of positional arguments |
+| `$@` | All positional arguments |
+| `$*` | All positional arguments |
+| `$$` | Shell process ID |
+| `$?` | Exit status of the previous command |
+| `$!` | PID of the most recent background job |
+| `$-` | Current shell option flags |
+
+Example:
+
+```bash
+echo "Hello"
+echo "$?"
+```
+
+Output:
+
+```text
+Hello
+0
+```
+
+An exit status of zero generally indicates successful
+execution, while a nonzero status indicates failure
+or another command-specific condition.
+
+### Positional Arguments
+
+A shell script can receive arguments when executed.
+
+Example script:
+
+```bash
+#!/bin/bash
+
+echo "Script: $0"
+echo "First argument: $1"
+echo "Argument count: $#"
+```
+
+Arguments allow scripts to process different inputs
+without modifying their source code.
+
+### Character Case Conversion
+
+Linux command names and variable names are generally
+case-sensitive.
+
+The `tr` command can translate characters between
+different character sets.
+
+Convert lowercase characters to uppercase:
+
+```bash
+echo "Hello Linux" | tr '[:lower:]' '[:upper:]'
+```
+
+Output:
+
+```text
+HELLO LINUX
+```
+
+Convert uppercase characters to lowercase:
+
+```bash
+echo "HELLO LINUX" | tr '[:upper:]' '[:lower:]'
+```
+
+Output:
+
+```text
+hello linux
+```
+
+### Shell Input Processing
+
+Shell input can undergo several forms of processing,
+including:
+
+- Parameter expansion
+- Command substitution
+- Arithmetic expansion
+- Word splitting
+- Pathname expansion
+- Quote removal
+
+The exact processing rules depend on the shell,
+its operating mode and the quoting used.
+
+The original input and the final arguments received
+by a program are not necessarily identical.
+
+### Restricted Shell Environments
+
+Restricted environments attempt to limit the actions
+available to a user.
+
+Restrictions may involve:
+
+- Custom login shells
+- Limited command availability
+- Input filtering
+- Filesystem permissions
+- Process privileges
+- Environment restrictions
+
+A custom prompt does not necessarily identify the
+underlying shell implementation.
+
+An execution error does not always indicate a lack
+of filesystem permissions. Input processing and
+command resolution can also affect execution.
+
+### Security Considerations
+
+- Input filtering alone is not a reliable security boundary.
+- Shell expansion must be considered when processing input.
+- Avoid passing untrusted input directly to shell interpreters.
+- Apply the principle of least privilege.
+- Enforce restrictions through operating system permissions.
+- Keep authentication credentials out of source repositories.
+- Perform security experiments only in authorized environments.
+
+## Completion of OverTheWire Bandit
+
+All 33 challenges have been completed.
+
+Throughout the wargame, this reference has grown
+to cover:
+
+- Linux filesystem navigation
+- File management and text processing
+- Pipes and redirection
+- Encoding and compression
+- Linux permissions and process privileges
+- SSH and secure file transfers
+- Networking and TLS
+- Service enumeration
+- Terminal multiplexing
+- Cron and scheduled tasks
+- Bash scripting
+- Git and version control
+- Shell internals and parameter expansion
+
+These notes form a foundation for continued learning
+in Linux, systems programming and cybersecurity.
+
 ---
 
-*Updated through Bandit Level 31 → 32. This reference will continue to grow alongside my Linux and cybersecurity journey.*
+*OverTheWire Bandit completed: Level 0 → 33. 33/33 challenges completed. The cybersecurity journey continues.*

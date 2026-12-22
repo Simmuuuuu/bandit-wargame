@@ -10,9 +10,9 @@ Bandit is a beginner-friendly wargame designed to teach Linux fundamentals and c
 
 ## Current Progress
 
-- **Challenges completed:** 32
-- **Current level:** Bandit 32
-- **Status:** In Progress
+- **Challenges completed:** 33
+- **Current level:** Bandit 33
+- **Status:** Completed
 
 ## Repository Structure
 
@@ -23,7 +23,7 @@ bandit-wargame/
 │   ├── level-00.md
 │   ├── level-01.md
 │   ├── ...
-│   └── level-31.md
+│   └── level-32.md
 └── notes/
     └── linux-commands.md
 ```
@@ -64,6 +64,7 @@ bandit-wargame/
 | [29 → 30](levels/level-29.md) | Local and remote-tracking branches | Completed |
 | [30 → 31](levels/level-30.md) | Git tags and repository references | Completed |
 | [31 → 32](levels/level-31.md) | Git staging, commits and remote updates | Completed |
+| [32 → 33](levels/level-32.md) | Shell input transformation and special parameters | Completed |
 
 ## Skills Acquired
 
@@ -135,6 +136,15 @@ bandit-wargame/
 - Git ignore rules
 - Sensitive information in version control
 
+### Shell Internals
+
+- Shell invocation and execution behavior
+- Shell input transformation
+- Variable and parameter expansion
+- Special shell parameters
+- Case sensitivity
+- Restricted shell environments
+
 ## Personal Notes
 
 A growing reference of commands, utilities, and technical concepts encountered throughout the challenges.
@@ -167,4 +177,3 @@ All security experiments are conducted within the authorized OverTheWire wargame
 - [tmux Documentation](https://github.com/tmux/tmux/wiki)
 
 ---
-
